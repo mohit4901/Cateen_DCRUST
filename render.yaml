@@ -1,0 +1,51 @@
+# Render Blueprint for Sadda Adda Night Canteen API (Staging / Testing)
+# Free tier runs API + optional embedded outbox poller (EMBED_OUTBOX_POLLER=true).
+# On Hostinger KVM 2 production, run API and worker.js as TWO separate PM2/Docker processes.
+services:
+  - type: web
+    name: sadda-adda-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm ci --workspace=server
+    startCommand: node server/server.js
+    healthCheckPath: /api/health/db
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EMBED_OUTBOX_POLLER
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: ADMIN_URL
+        sync: false
+      - key: API_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ACTION_TOKEN_SECRET
+        generateValue: true
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:admin@saddaadda.com
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false

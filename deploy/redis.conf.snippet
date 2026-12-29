@@ -1,0 +1,17 @@
+# Hardened Redis config snippet for /etc/redis/redis.conf on Hostinger KVM 2
+# Bind strictly to localhost — never expose port 6379 publicly!
+
+bind 127.0.0.1 ::1
+protected-mode yes
+port 6379
+
+# Set a strong random password (openssl rand -hex 32)
+requirepass REPLACE_WITH_STRONG_REDIS_PASSWORD
+
+# Durable persistence for BullMQ jobs
+appendonly yes
+appendfsync everysec
+
+# Safe memory cap for KVM 2 (8 GB total RAM)
+maxmemory 256mb
+maxmemory-policy noeviction

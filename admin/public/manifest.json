@@ -1,0 +1,33 @@
+{
+  "name": "Sadda Adda Admin",
+  "short_name": "SaddaAdmin",
+  "description": "Kitchen management, live order alerts, and one-tap Quick Controls for Sadda Adda Night Canteen.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E23744",
+  "categories": ["business", "food", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Controls",
+      "short_name": "Quick Controls",
+      "description": "One-tap Sold Out / Reopen menu items",
+      "url": "/quick-controls",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Live Orders",
+      "short_name": "Orders",
+      "description": "View and manage live incoming orders",
+      "url": "/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
