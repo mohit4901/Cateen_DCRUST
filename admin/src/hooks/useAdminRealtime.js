@@ -4,19 +4,24 @@ import { getSocket } from '../services/socket.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { playNewOrderChime, unlockAudio } from '../services/sound.js';
+import { syncExistingPushSubscription } from '../services/push.js';
 
 export function useAdminRealtime() {
   const queryClient = useQueryClient();
   const toast = useToast();
   const { isAdmin } = useAuth();
   const [connected, setConnected] = useState(false);
+  const [incomingOrder, setIncomingOrder] = useState(null);
 
-  // Unlock Web Audio on first user interaction so incoming order alerts can ring
+  // Unlock Web Audio on first user interaction + silently keep push subscription synced forever
   useEffect(() => {
     const onInteract = () => unlockAudio();
     window.addEventListener('pointerdown', onInteract, { once: true });
+    if (isAdmin) {
+      syncExistingPushSubscription().catch(() => {});
+    }
     return () => window.removeEventListener('pointerdown', onInteract);
-  }, []);
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!isAdmin) return undefined;
@@ -66,10 +71,13 @@ export function useAdminRealtime() {
       );
       if (eventName === 'order:paid') {
         playNewOrderChime().catch(() => {});
+        setIncomingOrder(order);
         toast?.info(
           `New paid order ${order.orderNumber} from ${order.customerSnapshot.fullName} (₹${order.totalAmount})`,
           6000
         );
+      } else if (order.status !== 'PAID_AWAITING_ACCEPTANCE') {
+        setIncomingOrder((cur) => (cur && cur._id === order._id ? null : cur));
       }
     };
 
@@ -100,5 +108,9 @@ export function useAdminRealtime() {
     };
   }, [isAdmin, queryClient, toast]);
 
-  return { connected };
+  return {
+    connected,
+    incomingOrder,
+    clearIncomingOrder: () => setIncomingOrder(null),
+  };
 }

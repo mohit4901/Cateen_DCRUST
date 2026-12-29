@@ -18,7 +18,7 @@ import {
   disablePushNotifications,
   enablePushNotifications,
   getPushStatus,
-  isIosSafari,
+  isIosDevice,
   isStandalonePwa,
 } from '../services/push.js';
 import { playNewOrderChime } from '../services/sound.js';
@@ -287,15 +287,20 @@ export function AdminSettingsPage() {
           </Button>
         </div>
 
-        {isIosSafari() && !isStandalonePwa() && (
-          <div className="rounded-xl border border-brand-200 bg-brand-50 p-3 text-xs text-brand-700">
-            <p className="flex items-center gap-1.5 font-bold">
-              <Smartphone className="h-4 w-4" />
-              On iPhone? Add to Home Screen first
+        {isIosDevice() && !isStandalonePwa() && (
+          <div className="space-y-1.5 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-xs text-[#1C1C1C]">
+            <p className="flex items-center gap-1.5 text-sm font-extrabold text-brand-600">
+              <Smartphone className="h-4.5 w-4.5" />
+              iPhone par sirf 1 baar install karo (phir lifetime ON!)
             </p>
-            <p className="mt-0.5">
-              Tap Safari <strong>Share</strong> → <strong>Add to Home Screen</strong>, then open the app from there to turn on phone alerts.
+            <p className="text-[#4F4F4F]">
+              iPhone me normal browser tab (Chrome/Safari) ko background push allowed nahi hota. Bas ye 3 steps ek baar karo:
             </p>
+            <ol className="list-decimal space-y-1 pl-4 font-semibold text-[#1C1C1C]">
+              <li>Ye link <strong>Safari</strong> me kholo (ya upar <strong>Share ↑</strong> icon dabao).</li>
+              <li><strong>Add to Home Screen</strong> → <strong>Add</strong> dabao.</li>
+              <li>Home Screen wale <strong>Sadda Adda</strong> icon se kholo &amp; yahan <strong>Turn On Notifications</strong> dabao.</li>
+            </ol>
           </div>
         )}
 

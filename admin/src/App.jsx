@@ -14,6 +14,7 @@ import { QuickControlsPage } from './pages/QuickControlsPage.jsx';
 import { AdminMenuPage } from './pages/AdminMenuPage.jsx';
 import { AdminHistoryPage } from './pages/AdminHistoryPage.jsx';
 import { AdminSettingsPage } from './pages/AdminSettingsPage.jsx';
+import { IncomingOrderModal } from './components/IncomingOrderModal.jsx';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,14 +23,16 @@ const queryClient = new QueryClient({
 });
 
 function AdminRoutes() {
-  const { connected } = useAdminRealtime();
+  const { connected, incomingOrder, clearIncomingOrder } = useAdminRealtime();
 
   useEffect(() => {
     registerServiceWorker().catch(() => {});
   }, []);
 
   return (
-    <Routes>
+    <>
+      <IncomingOrderModal order={incomingOrder} onClose={clearIncomingOrder} />
+      <Routes>
       <Route path="/login" element={<AdminLoginPage />} />
 
       {/* Standalone ultra-lightweight phone Quick Controls screen */}
@@ -58,7 +61,8 @@ function AdminRoutes() {
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

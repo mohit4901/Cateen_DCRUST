@@ -59,15 +59,15 @@ export function AdminLayout({ liveConnected }) {
 
       <header className="sticky top-0 z-30 border-b border-[#EFEFEF] bg-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-2.5">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 font-display text-sm font-black italic text-white">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link to="/" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-display text-sm font-black italic text-white">
                 S
               </span>
-              <span className="font-display text-base font-extrabold italic text-brand-500">
+              <span className="font-display text-sm font-extrabold italic text-brand-500 sm:text-base">
                 Sadda Adda
               </span>
-              <span className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-600 border border-brand-200">
+              <span className="hidden rounded-md border border-brand-200 bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-600 sm:inline">
                 Admin
               </span>
             </Link>
