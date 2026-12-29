@@ -14,6 +14,7 @@ import {
 import { apiFetch } from '../../services/api.js';
 import { getSocket } from '../../services/socket.js';
 import { Badge, Card, Skeleton, VegBadge } from '../../components/ui/index.jsx';
+import { OrderAlertsCard } from '../../components/OrderAlertsCard.jsx';
 import {
   formatDateTimeShort,
   formatINR,
@@ -141,6 +142,11 @@ export function OrderTrackingPage() {
           </div>
         )}
       </div>
+
+      {/* 1-time Phone Alert Opt-in so students don't have to keep the page open */}
+      {!isRejected && !isCancelled && order.status !== 'COMPLETED' && (
+        <OrderAlertsCard compact />
+      )}
 
       {/* Zomato-style Progress Tracker */}
       {!isRejected && !isCancelled && (

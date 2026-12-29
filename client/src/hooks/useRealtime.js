@@ -4,6 +4,7 @@ import { getSocket } from '../services/socket.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { syncExistingPushSubscription } from '../services/push.js';
 
 /**
  * Global live synchronization hook:
@@ -18,6 +19,13 @@ export function useRealtimeSync() {
   const { user } = useAuth();
   const toast = useToast();
   const [connected, setConnected] = useState(false);
+
+  // Silent 1-time-per-device subscription sync for students who already allowed alerts
+  useEffect(() => {
+    if (user?._id) {
+      syncExistingPushSubscription().catch(() => {});
+    }
+  }, [user?._id]);
 
   useEffect(() => {
     const socket = getSocket();

@@ -9,6 +9,11 @@ export function isPushSupported() {
   );
 }
 
+export function isIosDevice() {
+  if (typeof navigator === 'undefined') return false;
+  return /iP(ad|hone|od)/.test(navigator.userAgent);
+}
+
 export function isIosSafari() {
   if (typeof navigator === 'undefined') return false;
   const ua = navigator.userAgent;
@@ -128,5 +133,38 @@ export async function disablePushNotifications() {
       body: { endpoint: sub.endpoint },
     }).catch(() => {});
     await sub.unsubscribe().catch(() => {});
+  }
+}
+
+/**
+ * Silent one-time-per-device sync:
+ * Once a student grants notification permission on this device, silently keep
+ * their PushSubscription saved and active in MongoDB forever without re-prompting.
+ */
+export async function syncExistingPushSubscription() {
+  if (!isPushSupported() || Notification.permission !== 'granted') return false;
+  try {
+    const vapid = await apiFetch('/api/notifications/vapid-public-key');
+    if (!vapid.configured || !vapid.publicKey) return false;
+
+    const reg = await registerServiceWorker();
+    await navigator.serviceWorker.ready;
+
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapid.publicKey),
+      });
+    }
+
+    const label = `${/Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad/i.test(navigator.userAgent) ? 'iPhone' : 'Desktop'} Student`;
+    await apiFetch('/api/notifications/subscribe', {
+      method: 'POST',
+      body: { subscription: sub.toJSON(), deviceLabel: label },
+    });
+    return true;
+  } catch {
+    return false;
   }
 }

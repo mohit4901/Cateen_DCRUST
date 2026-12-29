@@ -11,7 +11,7 @@ import {
   disablePushNotifications,
   enablePushNotifications,
   getPushStatus,
-  isIosSafari,
+  isIosDevice,
   isStandalonePwa,
 } from '../../services/push.js';
 import { Badge, Button, Card, EmptyState, Input, Select } from '../../components/ui/index.jsx';
@@ -160,9 +160,9 @@ export function ProfilePage() {
               <p className="text-xs text-slate-500">
                 Get notified when the canteen accepts your order or marks it ready for pickup.
               </p>
-              {isIosSafari() && !isStandalonePwa() && (
+              {isIosDevice() && !isStandalonePwa() && (
                 <p className="mt-1 text-xs font-medium text-brand-600">
-                  On iOS, tap Share → “Add to Home Screen” first to enable web push.
+                  On iPhone, tap Share ↑ → “Add to Home Screen” first, open from Home Screen, and enable alerts once.
                 </p>
               )}
               {pushState === 'not_configured' && (
